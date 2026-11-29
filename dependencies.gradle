@@ -1,0 +1,4 @@
+// No compile dependency needed: the mixin targets AE2UEL's AEBaseGui by name (remap = false)
+// and only uses vanilla types. Runtime requires AE2UEL, Mouse Tweaks and MixinBooter.
+dependencies {
+}

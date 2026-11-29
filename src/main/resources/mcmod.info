@@ -1,0 +1,12 @@
+[{
+    "modid": "${modid}",
+    "name": "${modname}",
+    "description": "Re-enables Mouse Tweaks (shift + left-click drag) on player inventory slots inside AE2 Unofficial Extended Life GUIs.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "logoFile": "",
+    "url": "",
+    "authorList": ["Alphaline_"],
+    "credits": "",
+    "dependencies": ["appliedenergistics2", "mousetweaks"]
+}]

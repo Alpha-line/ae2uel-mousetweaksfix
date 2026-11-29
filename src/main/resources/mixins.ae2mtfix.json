@@ -1,0 +1,9 @@
+{
+  "package": "xyz.alphaline.ae2mtfix.mixins",
+  "refmap": "mixins.ae2mtfix.refmap.json",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": ["MixinAEBaseGui", "MixinGuiContainerHandler"],
+  "server": []
+}
