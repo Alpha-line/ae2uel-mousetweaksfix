@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.alphaline.ae2mtfix.SlotHelper;
+import yalter.mousetweaks.impl.mixin.AccessGuiContainer;
 
 /**
  * AE2UEL hard-disables Mouse Tweaks in every AE2 GUI (MT_isMouseTweaksDisabled() = true),
@@ -29,5 +30,28 @@ public abstract class MixinAEBaseGui {
     @Inject(method = "MT_isIgnored", at = @At("HEAD"), cancellable = true, remap = false)
     private void ae2mtfix$onlyPlayerSlots(Slot slot, CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(!SlotHelper.isPlayerSlot(slot));
+    }
+
+    /**
+     * AE2UEL returns a constant true here. Mouse Tweaks polls it every tick while RMB is held and,
+     * on true, right-clicks the first slot again: one item per tick instead of one per click.
+     * Mirror Mouse Tweaks' own GuiContainerHandler: only report true once, when it cancels a
+     * vanilla right-button drag-split.
+     */
+    @Inject(method = "MT_disableRMBDraggingFunctionality", at = @At("HEAD"), cancellable = true, remap = false)
+    private void ae2mtfix$rmbDraggingLikeVanilla(CallbackInfoReturnable<Boolean> cir) {
+        Object self = this;
+        if (!(self instanceof AccessGuiContainer)) {
+            cir.setReturnValue(false);
+            return;
+        }
+        AccessGuiContainer gui = (AccessGuiContainer) self;
+        gui.setIgnoreMouseUp(true);
+        if (gui.getDragSplitting() && gui.getDragSplittingButton() == 1) {
+            gui.setDragSplitting(false);
+            cir.setReturnValue(true);
+        } else {
+            cir.setReturnValue(false);
+        }
     }
 }

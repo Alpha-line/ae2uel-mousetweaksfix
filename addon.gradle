@@ -1,0 +1,12 @@
+// Compile-only stubs for Mouse Tweaks internals (not packaged; the real classes come from Mouse Tweaks at runtime).
+sourceSets {
+    stubs {
+        java {
+            srcDir 'src/stubs/java'
+        }
+    }
+}
+
+dependencies {
+    compileOnly sourceSets.stubs.output
+}
