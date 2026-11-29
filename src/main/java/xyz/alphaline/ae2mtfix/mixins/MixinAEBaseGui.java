@@ -1,5 +1,6 @@
 package xyz.alphaline.ae2mtfix.mixins;
 
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -42,6 +43,12 @@ public abstract class MixinAEBaseGui {
     private void ae2mtfix$rmbDraggingLikeVanilla(CallbackInfoReturnable<Boolean> cir) {
         Object self = this;
         if (!(self instanceof AccessGuiContainer)) {
+            cir.setReturnValue(false);
+            return;
+        }
+        // Slots Mouse Tweaks ignores (crafting grid, ...) must keep vanilla right-click placement:
+        // cancelling the drag-split there would swallow the click.
+        if (!SlotHelper.isPlayerSlot(((GuiContainer) self).getSlotUnderMouse())) {
             cir.setReturnValue(false);
             return;
         }

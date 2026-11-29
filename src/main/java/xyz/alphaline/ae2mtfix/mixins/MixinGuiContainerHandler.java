@@ -36,6 +36,18 @@ public abstract class MixinGuiContainerHandler {
         }
     }
 
+    /**
+     * Mouse Tweaks calls this on every RMB press, before checking whether the slot is ignored, and it
+     * cancels the vanilla drag-split. On ignored slots (crafting grid) that swallows the right-click.
+     */
+    @Inject(method = "disableRMBDraggingFunctionality", at = @At("HEAD"), cancellable = true, remap = false)
+    private void ae2mtfix$keepVanillaRmbOnIgnoredSlots(CallbackInfoReturnable<Boolean> cir) {
+        if (SlotHelper.isWirelessTerminalGui(this.guiContainer)
+                && !SlotHelper.isPlayerSlot(this.guiContainer.getSlotUnderMouse())) {
+            cir.setReturnValue(false);
+        }
+    }
+
     @Inject(method = "isIgnored", at = @At("HEAD"), cancellable = true, remap = false)
     private void ae2mtfix$onlyPlayerSlotsInWirelessTerminals(Slot slot, CallbackInfoReturnable<Boolean> cir) {
         if (SlotHelper.isWirelessTerminalGui(this.guiContainer)) {
